@@ -7,6 +7,7 @@ import {
   buildRowBands,
   buildZoneRow,
   dayPeriodForHour,
+  hourCellAt,
 } from './rows';
 
 const at = (iso: string) => Date.parse(iso);
@@ -77,6 +78,25 @@ describe('labels and markers', () => {
     expect(markers).toEqual([
       { position: 2 / 23, label: 'Clocks go forward 1 hour', direction: 'forward' },
     ]);
+  });
+});
+
+describe('current hour cell', () => {
+  it('bounds the cell between displayed hour labels', () => {
+    const axis = buildAxis('Australia/Lord_Howe', '2026-10-04', '24h');
+    const labels = buildHourLabels('Australia/Lord_Howe', axis, '24h');
+    const cell = hourCellAt(labels, 2.25 / 23.5);
+
+    expect(cell.start).toBeCloseTo(2 / 23.5);
+    expect(cell.end).toBeCloseTo(2.5 / 23.5);
+  });
+
+  it('starts a new cell exactly at an hour label', () => {
+    const labels = buildHourLabels('Europe/Madrid', madridAxis, '24h');
+    const cell = hourCellAt(labels, 13 / 24);
+
+    expect(cell.start).toBeCloseTo(13 / 24);
+    expect(cell.end).toBeCloseTo(14 / 24);
   });
 });
 

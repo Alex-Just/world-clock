@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onDestroy, onMount } from 'svelte';
   import { dateInZone, instantForPosition, positionForInstant } from '$lib/time/axis';
-  import { buildRowBands, buildZoneRow } from '$lib/time/rows';
+  import { buildRowBands, buildZoneRow, hourCellAt } from '$lib/time/rows';
   import { availabilityForZone, localRangeForZone } from '$lib/time/range';
   import type { Availability, InstantMs, NormalizedRange, TimeAxis, ZoneId } from '$lib/time/types';
   import type { Settings, ZoneSetting } from '$lib/settings/types';
@@ -71,6 +71,11 @@
   const focusDayIsToday = $derived(axis.date === dateInZone(nowMs, homeZone));
   const showFocusLine = $derived(focusInView && focusDayIsToday);
   const nowPosition = $derived(nowInView ? positionForInstant(axis, nowMs) : null);
+  const homeCurrentCell = $derived.by(() => {
+    const homeRow = rows.find((row) => row.timeZone === homeZone);
+    if (nowPosition === null || homeRow === undefined) return null;
+    return hourCellAt(homeRow.hourLabels, nowPosition);
+  });
   const rangeInView = $derived(
     range !== null && range.endMs > axis.startMs && range.startMs < axis.endMs,
   );
@@ -367,6 +372,7 @@
             showWorkingHours={settings.showWorkingHours}
             {focusPosition}
             {nowPosition}
+            {homeCurrentCell}
             {slotCount}
             {rangeStartPosition}
             {rangeEndPosition}

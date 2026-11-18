@@ -64,6 +64,11 @@ export interface HourLabel {
   hour: number;
 }
 
+export interface HourCell {
+  start: number;
+  end: number;
+}
+
 export interface DayMarker {
   position: number;
   label: string;

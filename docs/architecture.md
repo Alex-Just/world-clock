@@ -107,6 +107,10 @@ Import replaces the current document only after confirmation. Export includes
   the hovered row and column, continuing through the ruler. Pointer state
   clears on Escape, window blur, hidden visibility, lost capture, or a move
   with no pressed buttons so hover can recover from a missed pointerup.
+- The home row's current local-hour cell carries a 2px `home-accent` border
+  above the work band while now is inside the visible window. It follows the
+  displayed hour labels, including DST leaps, and never tints the rest of the
+  row.
 - On narrow screens the row header wraps the time block below the zone name;
   timeline labels stay legible instead of shrinking.
 - At `sm` and above the zone header uses two independent rows: the zone name

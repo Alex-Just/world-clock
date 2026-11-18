@@ -104,7 +104,8 @@ docs/architecture.md  current design
   Do not reintroduce light blue or white board cells in dark mode.
 - The home zone is marked by the `home-row-header` tint on its sticky name
   column and the `home-accent` row edge. Its timeline cells keep the normal
-  day/twilight/night/work bands; never tint the whole home row.
+  day/twilight/night/work bands; the current local-hour cell gets a 2px
+  `home-accent` border above the work band. Never tint the whole home row.
 - Keep focus/now lines, hour boundary ticks, and range fills aligned across
   the ruler and rows. Hour labels are centered in their cells; boundary ticks
   stay at the cell starts. Ticks must paint above the white work-cell overlay

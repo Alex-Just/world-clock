@@ -2,7 +2,7 @@
   import { House } from '@lucide/svelte';
   import ZoneMenu from './ZoneMenu.svelte';
   import { formatOffset, formatUtcOffset } from '$lib/time/format';
-  import type { Availability, DayPeriod, ZoneRowModel } from '$lib/time/types';
+  import type { Availability, DayPeriod, HourCell, ZoneRowModel } from '$lib/time/types';
 
   const PERIOD_LABELS: Record<DayPeriod, string> = {
     night: 'Night',
@@ -20,6 +20,7 @@
     showWorkingHours,
     focusPosition,
     nowPosition,
+    homeCurrentCell,
     slotCount,
     rangeStartPosition,
     rangeEndPosition,
@@ -49,6 +50,7 @@
     showWorkingHours: boolean;
     focusPosition: number;
     nowPosition: number | null;
+    homeCurrentCell: HourCell | null;
     slotCount: number;
     rangeStartPosition: number | null;
     rangeEndPosition: number | null;
@@ -293,6 +295,15 @@
           style={`left: ${pct(segment.start)}; width: ${pct(segment.end - segment.start)}`}
         ></div>
       {/each}
+    {/if}
+
+    {#if isHome && homeCurrentCell !== null}
+      <div
+        data-testid="home-current-cell"
+        class="border-home-accent pointer-events-none absolute inset-y-0 z-[3] border-2"
+        style={`left: ${pct(homeCurrentCell.start)}; width: ${pct(homeCurrentCell.end - homeCurrentCell.start)}`}
+        aria-hidden="true"
+      ></div>
     {/if}
 
     {#if rangeStartPosition !== null && rangeEndPosition !== null}

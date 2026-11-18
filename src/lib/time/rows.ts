@@ -7,6 +7,7 @@ import type {
   DayMarker,
   DayPeriod,
   DstMarker,
+  HourCell,
   HourLabel,
   InstantMs,
   RowBands,
@@ -131,6 +132,22 @@ export function buildRowBands(
   }
 
   return { base, work };
+}
+
+export function hourCellAt(labels: HourLabel[], position: number): HourCell {
+  let start = 0;
+  let end = 1;
+
+  for (const label of labels) {
+    if (label.position <= position + EPSILON) {
+      start = label.position;
+    } else {
+      end = label.position;
+      break;
+    }
+  }
+
+  return { start, end };
 }
 
 export function buildHourLabels(zone: ZoneId, axis: TimeAxis, format: TimeFormat): HourLabel[] {

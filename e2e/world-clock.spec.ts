@@ -187,7 +187,7 @@ test('emphasizes the home row and the hovered row', async ({ page }) => {
   );
 });
 
-test('tints only the home zone name column', async ({ page }) => {
+test('tints only the home zone name column and marks the current hour cell', async ({ page }) => {
   const home = page.getByTestId('row-Europe/Madrid');
   const nameCell = home.locator('[role="gridcell"]').first();
   expect(await nameCell.evaluate((element) => getComputedStyle(element).backgroundColor)).toBe(
@@ -197,6 +197,16 @@ test('tints only the home zone name column', async ({ page }) => {
     'rgba(0, 0, 0, 0)',
   );
   await expect(page.getByTestId('home-row-fill')).toHaveCount(0);
+
+  const currentCell = home.getByTestId('home-current-cell');
+  await expect(currentCell).toBeVisible();
+  await expect(page.getByTestId('home-current-cell')).toHaveCount(1);
+  expect(await currentCell.evaluate((element) => getComputedStyle(element).borderTopColor)).toBe(
+    'rgb(183, 121, 31)',
+  );
+  expect(await currentCell.evaluate((element) => getComputedStyle(element).borderTopWidth)).toBe(
+    '2px',
+  );
 
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.reload();
@@ -208,6 +218,11 @@ test('tints only the home zone name column', async ({ page }) => {
       .first()
       .evaluate((element) => getComputedStyle(element).backgroundColor),
   ).toBe('rgb(101, 68, 58)');
+  expect(
+    await page
+      .getByTestId('home-current-cell')
+      .evaluate((element) => getComputedStyle(element).borderTopColor),
+  ).toBe('rgb(251, 191, 36)');
 });
 
 test('passes an axe scan in dark mode', async ({ page }) => {

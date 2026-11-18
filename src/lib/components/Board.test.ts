@@ -411,6 +411,69 @@ it('creates a range by dragging on a zone row', async () => {
   );
 });
 
+it('marks the home current hour cell with the home header tint', () => {
+  const settings = createDefaultSettings('Europe/Madrid');
+  const { container } = render(Board, {
+    props: {
+      axis: buildAxis('Europe/Madrid', '2026-11-05', '24h'),
+      zones: settings.zones,
+      homeZone: 'Europe/Madrid',
+      focusMs: at('2026-11-05T12:00:00Z'),
+      nowMs: at('2026-11-05T11:24:00Z'),
+      followNow: true,
+      range: null,
+      settings,
+    },
+  });
+
+  const cell = within(screen.getByTestId('row-Europe/Madrid')).getByTestId('home-current-cell');
+  expect(cell).toHaveClass('border-home-accent');
+  expect(cell).toHaveClass('border-2');
+  expect(cell).toHaveStyle('left: 50.0000%');
+  expect(cell).toHaveStyle('width: 4.1667%');
+  expect(container.querySelectorAll('[data-testid="home-current-cell"]')).toHaveLength(1);
+});
+
+it('hides the home current hour cell when now is outside the window', () => {
+  const settings = createDefaultSettings('Europe/Madrid');
+  const { container } = render(Board, {
+    props: {
+      axis: buildAxis('Europe/Madrid', '2026-11-06', '24h'),
+      zones: settings.zones,
+      homeZone: 'Europe/Madrid',
+      focusMs: at('2026-11-06T12:00:00Z'),
+      nowMs: at('2026-11-05T11:24:00Z'),
+      followNow: false,
+      range: null,
+      settings,
+    },
+  });
+
+  expect(container.querySelector('[data-testid="home-current-cell"]')).toBeNull();
+});
+
+it('aligns the home current hour cell to a half-hour DST leap', () => {
+  const settings = createDefaultSettings('Australia/Lord_Howe');
+  render(Board, {
+    props: {
+      axis: buildAxis('Australia/Lord_Howe', '2026-10-04', '24h'),
+      zones: settings.zones,
+      homeZone: 'Australia/Lord_Howe',
+      focusMs: at('2026-10-03T15:45:00Z'),
+      nowMs: at('2026-10-03T15:45:00Z'),
+      followNow: true,
+      range: null,
+      settings,
+    },
+  });
+
+  const cell = within(screen.getByTestId('row-Australia/Lord_Howe')).getByTestId(
+    'home-current-cell',
+  );
+  expect(cell).toHaveStyle('left: 8.5106%');
+  expect(cell).toHaveStyle('width: 2.1277%');
+});
+
 it('hides the zero relative offset for the home zone', () => {
   const settings = createDefaultSettings('Europe/Madrid');
   render(Board, {
